@@ -1,0 +1,39 @@
+@use "../../../styles/tokens" as *;
+
+// 沒有這段的話三顆按鈕各有四個圓角、各有自己的邊框，排在一起就是三顆分開的膠囊，中間還會擠出一條雙倍粗的線。
+.group {
+    display: inline-flex;
+}
+
+// 不是第一顆：去掉左邊的圓角，往左疊 1px 讓邊框不變粗
+.group > :not(:first-child) {
+    margin-left: -1px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+// 不是最後一顆：去掉右邊的圓角
+.group > :not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+// 焦點外框不要被隣壁的按鈕蓋住
+.group > :focus-visible {
+    position: relative;
+    z-index: 1;
+}
+// ButtonGroupValue：尺寸對齊 Button secondary sm
+.value {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: $control-height-sm;
+    padding: 0 $space-2;
+    border: 1px solid $color-border;
+    background: $color-surface;
+    color: $color-text;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+}

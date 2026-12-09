@@ -1,0 +1,120 @@
+// components/ui/Navbar/Navbar.module.scss
+@use "../../../styles/tokens" as *;
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: $color-surface;
+    border-bottom: 1px solid $color-border;
+}
+
+.inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-6;
+    min-height: 64px;
+}
+
+.brand {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-text;
+    text-decoration: none;
+}
+
+.menuButton {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: $control-height-md;
+    height: $control-height-md;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    background: $color-surface;
+    color: $color-text;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px $color-focus-ring;
+    }
+}
+
+.links {
+    display: flex;
+    gap: $space-1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    height: $control-height-md;
+    padding: 0 $space-3;
+    border-radius: $radius-md;
+    color: $color-text-muted;
+    text-decoration: none;
+    font-weight: $font-weight-medium;
+    transition: background-color $transition, color $transition;
+
+    &:hover {
+        background: $color-background;
+        color: $color-text;
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px $color-focus-ring;
+    }
+}
+
+.active {
+    color: $color-primary;
+    background: $color-info-bg;
+}
+
+.action {
+    display: flex;
+    align-items: center;
+}
+
+// 連結很多，1024px 以下就收進 ☰ 選單
+@media (max-width: 1023px) {
+    // 手機：品牌 ……… 登入 ☰（登入不收進選單，隨時按得到）
+    .menuButton {
+        display: inline-flex;
+        order: 2;
+    }
+
+    .action {
+        margin-left: auto;
+        order: 1;
+    }
+
+    .links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: $space-1;
+        padding: $space-3;
+        background: $color-surface;
+        border-bottom: 1px solid $color-border;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .linksOpen {
+        display: flex;
+    }
+
+    .link {
+        width: 100%;
+    }
+}

@@ -1,0 +1,82 @@
+// components/ui/TextField/TextField.module.scss
+@use "../../../styles/tokens" as *;
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+}
+
+.label {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text;
+}
+
+.required {
+    margin-left: $space-1;
+    color: $color-danger;
+}
+
+.input {
+    height: $control-height-md;
+    padding: 0 $space-3;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    background: $color-surface;
+    font-size: $font-size-md;
+    color: $color-text;
+    transition: border-color $transition, box-shadow $transition;
+
+    &::placeholder {
+        color: $color-text-muted;
+    }
+
+    &:focus-visible {
+        outline: none;
+        border-color: $color-primary;
+        box-shadow: 0 0 0 3px $color-focus-ring;
+    }
+
+    &:disabled {
+        background: $color-background;
+        color: $color-text-muted;
+        cursor: not-allowed;
+    }
+}
+
+.hasError .input {
+    border-color: $color-danger;
+
+    &:focus-visible {
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.3);
+    }
+}
+
+.hint {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+}
+
+.error {
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $color-danger;
+}
+
+.errorIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: $color-danger;
+    color: #fff;
+    font-size: 11px;
+    font-weight: $font-weight-bold;
+}

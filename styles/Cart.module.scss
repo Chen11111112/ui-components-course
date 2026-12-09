@@ -1,0 +1,127 @@
+@use "../styles/tokens" as *;
+
+.main {
+    padding: $space-8 0 48px;
+}
+
+.heading {
+    margin: 0;
+    font-size: $font-size-xl;
+    color: $color-text;
+}
+
+.lead,
+.muted {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+}
+
+// ---------- 課程列 ----------
+// 設計稿四邊都是 16px
+.itemBody {
+    padding: $space-4;
+}
+
+.item {
+    flex-wrap: nowrap;
+}
+
+.info {
+    flex: 1;
+    min-width: 0;
+}
+
+// 手機：縮圖＋資訊一行，數量和移除換到下一行左右排開
+@media (max-width: 640px) {
+    .item {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .actions {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+}
+
+.price {
+    margin: 0;
+    font-weight: $font-weight-bold;
+    color: $color-text;
+}
+
+// ---------- 訂單摘要 ----------
+.summary {
+    padding: $space-6;
+}
+
+.rows {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+    margin: 0;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    gap: $space-4;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+
+    dt,
+    dd {
+        margin: 0;
+    }
+
+    dd {
+        color: $color-text;
+        font-weight: $font-weight-medium;
+    }
+}
+
+.row .discount {
+    color: $color-success;
+}
+
+.total {
+    padding-top: $space-4;
+    border-top: 1px solid $color-border;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-text;
+
+    dd {
+        font-weight: $font-weight-bold;
+    }
+}
+
+.coupon {
+    flex-wrap: nowrap;
+}
+
+.couponField {
+    flex: 1;
+    min-width: 0;
+}
+
+// 對齊輸入框（label 高度 + 間距）
+.couponButton {
+    margin-top: 21px;
+}
+
+.note {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: $color-text-muted;
+}
+
+// ---------- 空狀態 ----------
+.empty {
+    padding: $space-6 0;
+    text-align: center;
+}

@@ -1,0 +1,29 @@
+// app/events/page.module.scss
+@use "tokens" as *;
+
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: $space-8;
+    max-width: 960px;
+    margin: $space-8 auto;
+    padding: 0 $space-4;
+}
+
+.header {
+    h1 {
+        margin: 0;
+        font-size: $font-size-xl;
+    }
+
+    p {
+        margin: $space-1 0 0;
+        color: $color-text-muted;
+    }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: $space-6;
+}

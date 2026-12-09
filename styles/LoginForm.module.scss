@@ -1,0 +1,14 @@
+// app/login/page.module.scss
+@use "./tokens" as *;
+
+.page {
+    max-width: 400px;
+    margin: $space-8 auto;
+    padding: 0 $space-4;
+}
+
+.fields {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+}

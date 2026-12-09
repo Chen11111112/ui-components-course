@@ -1,0 +1,23 @@
+@use "../styles/tokens" as *;
+
+.main {
+    padding: $space-8 0 48px;
+}
+
+.heading {
+    margin: 0;
+    font-size: $font-size-xl;
+    color: $color-text;
+}
+
+.lead {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+}
+
+// 搜尋框吃掉剩下的寬度，篩選按鈕靠右
+.search {
+    flex: 1;
+    min-width: 240px;
+}

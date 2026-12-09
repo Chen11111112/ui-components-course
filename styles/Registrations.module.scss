@@ -1,0 +1,45 @@
+// app/my-registrations/page.module.scss
+@use "tokens" as *;
+
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: $space-6;
+    max-width: 720px;
+    margin: $space-8 auto;
+    padding: 0 $space-4;
+}
+
+.heading {
+    margin: 0;
+    font-size: $font-size-xl;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-4;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+}
+
+.titleRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-2;
+}

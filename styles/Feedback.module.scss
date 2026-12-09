@@ -1,0 +1,41 @@
+@use "../styles/tokens" as *;
+
+// 設計稿主內容寬 720
+.main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: $space-8 0 48px;
+}
+
+.heading {
+    margin: 0;
+    font-size: $font-size-xl;
+    color: $color-text;
+}
+
+.lead {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+}
+
+// ButtonGroup 沒有 label，用跟 TextField 一樣的字級
+.label {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text;
+}
+
+.required {
+    margin-left: $space-1;
+    color: $color-danger;
+}
+
+.hint {
+    font-size: 12px;
+    color: $color-text-muted;
+}
+
+.fullWidth {
+    align-self: stretch;
+}

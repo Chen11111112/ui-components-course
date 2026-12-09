@@ -1,0 +1,131 @@
+// components/ui/Card/Card.module.scss
+@use "../../../styles/tokens" as *;
+
+.card {
+    display: flex;
+    flex-direction: column;
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.highlighted {
+    border: 2px solid $color-primary;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    padding: $space-6 $space-6 0;
+}
+
+.title {
+    margin: 0;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-text;
+}
+
+.description {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+}
+
+.body {
+    padding: $space-4 $space-6;
+    color: $color-text;
+    flex: 1;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    padding: 0 $space-6 $space-6;
+}
+
+.start {
+    justify-content: flex-start;
+}
+
+.end {
+    justify-content: flex-end;
+}
+
+.stretch > * {
+    flex: 1;
+}
+// Card.module.scss 新增
+.image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #111827, #6b7280);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: $font-size-sm;
+}
+
+.thumbnail {
+    flex-shrink: 0;
+    width: 160px;
+    height: 100px;
+    border-radius: $radius-md;
+}
+
+@media (max-width: 640px) {
+    .thumbnail {
+        width: 88px;
+        height: 56px;
+    }
+}
+
+.tone-dark {
+    background: linear-gradient(135deg, #1f2937, #6b7280);
+}
+
+.tone-blue {
+    background: linear-gradient(135deg, #c7d2fe, #4f46e5);
+}
+
+.tone-pink {
+    background: linear-gradient(135deg, #fbcfe8, #be185d);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.horizontal {
+    flex-direction: row;
+
+    .image {
+        width: 40%;
+        aspect-ratio: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .horizontal {
+        flex-direction: column;
+
+        .image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+        }
+    }
+}

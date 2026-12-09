@@ -1,0 +1,15 @@
+@use "../styles/tokens" as *;
+
+.main {
+    padding: $space-8 0 48px;
+}
+
+.text {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.count {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+}

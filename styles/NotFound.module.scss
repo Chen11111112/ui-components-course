@@ -1,0 +1,26 @@
+@use "../styles/tokens" as *;
+
+.main {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.code {
+    margin: 0;
+    font-size: 48px;
+    font-weight: $font-weight-bold;
+    color: $color-text-muted;
+}
+
+.heading {
+    margin: 0;
+    font-size: $font-size-xl;
+    color: $color-text;
+}
+
+.lead {
+    margin: 0;
+    font-size: $font-size-sm;
+    line-height: 1.6;
+    color: $color-text-muted;
+}

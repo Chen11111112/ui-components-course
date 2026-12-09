@@ -1,0 +1,24 @@
+// app/register/page.module.scss
+@use "tokens" as *;
+
+.page {
+    max-width: 560px;
+    margin: $space-8 auto;
+    padding: 0 $space-4;
+}
+
+.fields {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-4;
+
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr;
+    }
+}

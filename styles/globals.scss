@@ -1,0 +1,17 @@
+// styles/globals.scss：全站只放「重設」和 body 基本樣式，其他一律寫在各自的 .module.scss
+@use "./tokens" as *;
+
+// 寬度包含 padding 和 border；沒有這行，width: 100% 再加 padding 就會超出畫面（手機會出現橫向捲軸）
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0; // 拿掉瀏覽器預設的 8px
+    background: $color-background;
+    color: $color-text;
+    font-family: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}

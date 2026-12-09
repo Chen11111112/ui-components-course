@@ -1,0 +1,12 @@
+@use "../styles/tokens" as *;
+
+.page {
+    max-width: 640px;
+    margin: $space-8 auto;
+    padding: 0 $space-4;
+}
+
+.list {
+    display: grid;
+    gap: $space-4;
+}

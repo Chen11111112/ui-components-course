@@ -1,0 +1,20 @@
+// components/ui/Layout/Container.module.scss
+@use "../../../styles/tokens" as *;
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 $space-4;
+}
+
+.sm {
+    max-width: 640px;
+}
+
+.md {
+    max-width: 960px;
+}
+
+.lg {
+    max-width: 1200px;
+}

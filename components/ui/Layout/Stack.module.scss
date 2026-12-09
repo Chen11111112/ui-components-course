@@ -1,0 +1,62 @@
+// components/ui/Layout/Stack.module.scss
+@use "../../../styles/tokens" as *;
+
+.stack {
+    display: flex;
+}
+
+.vertical {
+    flex-direction: column;
+}
+
+.horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+$gaps: (
+    1: $space-1,
+    2: $space-2,
+    3: $space-3,
+    4: $space-4,
+    6: $space-6,
+    8: $space-8,
+);
+
+@each $key, $value in $gaps {
+    .gap#{$key} {
+        gap: $value;
+    }
+}
+
+.alignStart {
+    align-items: flex-start;
+}
+
+.alignCenter {
+    align-items: center;
+}
+
+.alignEnd {
+    align-items: flex-end;
+}
+
+.alignStretch {
+    align-items: stretch;
+}
+
+.justifyStart {
+    justify-content: flex-start;
+}
+
+.justifyCenter {
+    justify-content: center;
+}
+
+.justifyBetween {
+    justify-content: space-between;
+}
+
+.justifyEnd {
+    justify-content: flex-end;
+}

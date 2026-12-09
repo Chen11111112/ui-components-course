@@ -1,0 +1,22 @@
+@use "../styles/tokens" as *;
+
+.page {
+    padding: $space-8 0;
+}
+
+.heading {
+    margin: 0;
+    font-size: 32px;
+    color: $color-text;
+}
+
+.lead {
+    margin: 0;
+    font-size: $font-size-lg;
+    color: $color-text-muted;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr)
+}

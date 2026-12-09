@@ -1,0 +1,16 @@
+@use "../styles/tokens" as *;
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: $space-6;
+    max-width: 960px;
+    margin: $space-8 auto;
+    padding: 0 $space-4;
+}
+
+.price {
+    margin: 0;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+}

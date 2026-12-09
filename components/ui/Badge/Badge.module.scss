@@ -1,0 +1,35 @@
+@use "../../../styles/tokens" as *;
+@use "sass:list";
+
+@each $name, $pair in $status-colors {
+    .#{$name} {
+        color: list.nth($pair, 1);
+        background: list.nth($pair, 2);
+    }
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+    padding: 2px $space-2;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: $font-weight-medium;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.neutral {
+    background: $color-background;
+    color: $color-text-muted;
+    border: 1px solid $color-border;
+}
+
+.dot::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}

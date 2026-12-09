@@ -1,0 +1,82 @@
+// components/ui/Alert/Alert.module.scss
+@use "sass:list";
+@use "../../../styles/tokens" as *;
+
+.alert {
+    display: flex;
+    gap: $space-3;
+    padding: $space-4;
+    border: 1px solid;
+    border-left-width: 4px;
+    border-radius: $radius-md;
+}
+
+@each $name, $pair in $status-colors {
+    .#{$name} {
+        border-color: list.nth($pair, 1);
+        background: list.nth($pair, 2);
+
+        .icon {
+            background: list.nth($pair, 1);
+        }
+    }
+}
+
+.icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 12px;
+    font-weight: $font-weight-bold;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+}
+
+.title {
+    margin: 0;
+    font-size: $font-size-md;
+    font-weight: $font-weight-bold;
+    color: $color-text;
+}
+
+.description {
+    margin: 0;
+    font-size: $font-size-sm;
+    color: $color-text;
+}
+
+.action {
+    margin-top: $space-2;
+}
+
+.close {
+    flex-shrink: 0;
+    margin-left: auto;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: $radius-sm;
+    background: transparent;
+    color: $color-text;
+    font-size: $font-size-lg;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+        background: rgba(0, 0, 0, 0.06);
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px $color-focus-ring;
+    }
+}
